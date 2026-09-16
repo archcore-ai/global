@@ -586,6 +586,56 @@
       "source": "concepts/caps-decompose-over-truncate.rule.md",
       "target": "concepts/content-kind-ownership.rule.md",
       "type": "related"
+    },
+    {
+      "source": "concepts/bdd-document-type-evaluation.rnd.md",
+      "target": "architecture/store-not-method-engine.adr.md",
+      "type": "related"
+    },
+    {
+      "source": "concepts/bdd-document-type-evaluation.rnd.md",
+      "target": "concepts/content-kind-ownership.rule.md",
+      "type": "related"
+    },
+    {
+      "source": "concepts/bdd-document-type-evaluation.rnd.md",
+      "target": "concepts/spec-boundary-contract-repositioning.rfc.md",
+      "type": "related"
+    },
+    {
+      "source": "concepts/bdd-document-type-evaluation.rnd.md",
+      "target": "concepts/bdd-and-adjacent-practices.research.md",
+      "type": "depends_on"
+    },
+    {
+      "source": "concepts/scenario-and-journey-types.rfc.md",
+      "target": "concepts/bdd-document-type-evaluation.rnd.md",
+      "type": "depends_on"
+    },
+    {
+      "source": "concepts/scenario-and-journey-types.rfc.md",
+      "target": "architecture/store-not-method-engine.adr.md",
+      "type": "depends_on"
+    },
+    {
+      "source": "concepts/scenario-and-journey-types.rfc.md",
+      "target": "concepts/spec-boundary-contract-repositioning.rfc.md",
+      "type": "extends"
+    },
+    {
+      "source": "concepts/size-caps-measured-on-a-real-corpus.rnd.md",
+      "target": "concepts/caps-decompose-over-truncate.rule.md",
+      "type": "related"
+    },
+    {
+      "source": "concepts/size-caps-measured-on-a-real-corpus.rnd.md",
+      "target": "concepts/content-kind-ownership.rule.md",
+      "type": "related"
+    },
+    {
+      "source": "concepts/size-caps-measured-on-a-real-corpus.rnd.md",
+      "target": "architecture/store-not-method-engine.adr.md",
+      "type": "related"
     }
   ]
 }
