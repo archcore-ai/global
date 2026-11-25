@@ -15,6 +15,7 @@ A track produces several documents on one topic: a `prd` that states the wanted 
 |---|---|---|
 | Wanted outcome, beneficiary, threshold | `prd` | Requirements |
 | Measured goal with units and a target value | `prd` | Goals and Success Metrics |
+| Condition that would prove the outcome wrong: threshold, segment, behavior, timeframe | `prd` | Falsification |
 | Graded behavior: EARS clauses, BCP 14 modals | `spec` | Normative Behavior |
 | Interfaces, signatures, states, field-driven rules | `spec` | Surface |
 | Error, edge, and degradation handling | `spec` | Failure Behavior |
