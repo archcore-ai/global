@@ -42,13 +42,13 @@ Three lifecycle events are active, in each host's own spelling: `SessionStart`, 
 
 ## Plugin host coverage
 
-The plugin ships for **four** hosts: **Claude Code, Cursor, Codex CLI, GitHub Copilot**. It rides three open standards — Agent Skills, MCP, and markdown agent definitions — so ~95% of plugin content is host-agnostic; only manifests and hook configs are per-host.
+The plugin ships for **four** hosts: **Claude Code, Cursor, Codex CLI, GitHub Copilot**. It rides two open standards — Agent Skills and MCP — so ~95% of plugin content is host-agnostic; only manifests and hook configs are per-host. The plugin ships no agent definition on any host.
 
 The plugin ships MCP config to **two** of the four: Claude Code and Codex CLI. Cursor and GitHub Copilot are excluded for the same underlying reason — each launches a plugin's MCP child outside the user's project directory — so their users install the MCP server once from a reference template. A Copilot user therefore always has two install steps; a surface that shows only the plugin install leaves them without document tools.
 
 An OpenCode adapter is an accepted decision (a TypeScript package bridging to the shared hook scripts) and is not yet shipped; adding it makes five.
 
-The plugin set is intentionally narrower than the CLI set: the plugin packages skills/agents/hooks for hosts with a mature plugin surface, while the CLI reaches the long tail of MCP-capable agents directly.
+The plugin set is intentionally narrower than the CLI set: the plugin packages skills and hooks for hosts with a mature plugin surface, while the CLI reaches the long tail of MCP-capable agents directly.
 
 ## Industry convergence (context)
 

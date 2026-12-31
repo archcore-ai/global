@@ -18,7 +18,7 @@ These are **named stages, not a new numbering**. `architecture/conceptual-archit
 | Stage | What it is | Owner |
 |-------|------------|-------|
 | Entry | A request in plain language, a slash command, or just a file edit | — |
-| Command | Four verbs: `init`, `plan`, `document`, `review` | Runtime |
+| Command | Three verbs: `init`, `plan`, `review` | Runtime |
 | Track | A gated flow selected by routing, never by a menu | Runtime |
 | Gate | One stage of a track: entry conditions, questions, output, exit checks | Runtime |
 | Document | A typed Markdown file with frontmatter and relations | Context |
@@ -27,18 +27,19 @@ These are **named stages, not a new numbering**. `architecture/conceptual-archit
 
 ## Entry — three ways in, and one of them is silent
 
-1. **Plain language.** The user describes intent; the runtime routes it. No command is typed.
+1. **Plain language.** The user describes intent or states a fact, and types no command. The host may load `plan` or `review` for the wording. Otherwise the agent writes the document directly through the MCP tools (`concepts/gated-tracks`).
 2. **A command.** The same workflows, reached explicitly.
 3. **No interaction at all.** The everyday path. The session opens with a recap, and the rules and specs that apply to a file arrive when the agent edits it. This is why there is no "load my context" command — see `architecture/lifecycle-hooks`.
 
-## Command — four verbs
+## Command — three verbs
 
 | Command | Moment | Writes mostly |
 |---------|--------|---------------|
 | `init` | First day in a repository | All three categories — a seeded first-day pack |
-| `plan` | Before building something | vision types |
-| `document` | A decision was made, or code has no doc | knowledge types |
-| `review` | Before merge, or when checking health | experience types |
+| `plan` | Before building something, or when the request states a present fact: a decision made, code with no doc, a finished report | vision types for future work; knowledge types for a present fact |
+| `review` | Before merge, or when checking health | knowledge types; experience types only when the request asks to capture a pattern or names the type |
+
+`review` is the closing step: it checks the branch against the documents, asks the verdict of each open `rfc` and of each `rnd` with a recommendation, removes finished plans, and offers to accept ready drafts. The time between `plan` and `review` needs no command, as entry 1 above describes.
 
 Write affinity is a tendency, not a fence: **every command reads all three categories**, because vision supplies intent, knowledge supplies constraints, and experience supplies precedent.
 
@@ -50,10 +51,9 @@ Invocation scales with how much the user already knows: no arguments, vague argu
 
 Beneath each work command sit gated tracks (`concepts/gated-tracks`). Routing picks one from signals in fixed order: an explicitly named track, the state of the document graph, the state of the branch, then the wording of the request.
 
-- `plan` → `sdd`, `requirements-cascade`, `research`
-- `document` → `describe`, `decision`
+- `plan` → `sdd`, `requirements-cascade`, `research`, `decision`, `describe`
 - `review` → `actualize`, `closeout`, `experience`
-- `decision` is reachable from all three, because a decision can surface anywhere
+- `decision`, `describe`, and `research` are also callable from `review`, when a finding of the branch needs a document
 
 The user is never asked to pick. Vagueness sets the **question budget**, not the route.
 
@@ -97,7 +97,7 @@ Coverage varies by host, and a host missing an event loses that event's value an
 
 A user says *"we're switching the payments API to token-bucket rate limiting"*.
 
-1. Wording routes to `document` → the `decision` track. No command was typed.
+1. The host loads `plan` for this wording, and `plan` routes the request to the `decision` track. No command was typed.
 2. `decision.classify` finds the decision already final and the reasoning present in the request, so it asks nothing.
 3. `decision.adr` produces `token-bucket-rate-limiting.adr.md` as a draft — knowledge category, derived from the `adr` suffix.
 4. `decision.cascade` offers the Standard cascade and produces a `rule` for where limiter middleware belongs, linked `depends_on` the ADR.

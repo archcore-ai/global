@@ -19,9 +19,9 @@ Decided 2026-09-07; this plan replaces the staged rollout of 2026-09-03.
 1. `research` is added as a vision type; `rnd` stays as decision-bound investigation. `evidence` is added as a knowledge type for one external material. Vocabulary in `concepts/research-and-evidence-types`.
 2. Three relations join the four: `supports`, `contradicts`, `supersedes`. No relation is bound to a category.
 3. No frontmatter field is added. Provenance lives in the fixed Locator lines of the `evidence` template. The engine fix that stops `update_document` from erasing keys a human added stays as a defect fix, unrelated to research.
-4. `/archcore:plan` exposes one research path, `research`, which names the instrument; the instrument selects `research` or `rnd` by the closing test. `rnd` and `evidence` are not entries on `plan`; a material is filed through `/archcore:document evidence`. Revised 2026-09-07 from the first cut (`research` fixed to the type, `rnd` by its own name), which shipped as plugin v0.8.2 and was replaced by v0.8.3 the same day — `plugin/.archcore/plugin/research-runtime-category-and-evidence-entry.adr`.
+4. `/archcore:plan` exposes one research path, `research`, which names the instrument; the instrument selects `research` or `rnd` by the closing test. `rnd` and `evidence` are not entries on `plan`; a material is filed through `/archcore:document evidence`. Revised 2026-09-07 from the first cut (`research` fixed to the type, `rnd` by its own name), which shipped as plugin v0.8.2 and was replaced by v0.8.3 the same day — `plugin/.archcore/plugin/research-runtime-category-and-evidence-entry.adr`. Current surface: the `document` command is removed, and `/archcore:plan` files a report or a material (`concepts/gated-tracks`).
 5. `superseded_by` annotations in tool responses, second-reader verification, `fetch_evidence`, and every other process item are deferred to `product/research-process-deferred`.
-6. The command palette stays at four (`architecture/one-product-two-entry-points`).
+6. Research adds no command to the palette (`architecture/one-product-two-entry-points`). The palette held four commands at this decision and holds three since the removal of `document`.
 
 The user revised the category decision on 2026-09-07: `research` belongs to vision and `evidence` belongs to knowledge. The accepted vocabulary has 21 types: 12 vision, 7 knowledge, and 2 experience. The shared category references are updated before the engine release. CLI v0.8.3 (2026-09-07) publishes the vocabulary. Plugin v0.8.3 (2026-09-07) ships the runtime routes; its release notes mark the removal of `plan rnd` and `plan evidence`, exposed by v0.8.2 the same day, as breaking. Stages 1 and 2 are complete. Stage 3 lacks `concepts/evidence-conventions`. Docs-site delivery (stage 4) and the first real investigation (stage 5) remain pending.
 
@@ -71,7 +71,7 @@ Pages by path under `docs/src/content/docs/`:
 - [ ] `reference/precision-checks.md` — required sections of both types.
 - [ ] `reference/mcp-tools.md` — enums of `create_document` and `add_relation`.
 - [ ] `cli/mcp-server.mdx` — type catalog.
-- [ ] `plugin/skills.mdx` and `reference/skills.mdx` — the `research` path selects `research` or `rnd` by the closing test; `rnd` and `evidence` are not entries on `plan`; a material files through `document evidence`.
+- [ ] `plugin/skills.mdx` and `reference/skills.mdx` — the research instrument selects `research` or `rnd` by the closing test when the request names no type; a report or a material files through `plan`.
 - [ ] `concepts/what-is-archcore.mdx` or `concepts/mental-model.mdx` — one paragraph from `architecture/store-not-method-engine`: tracks fill and check documents; the method stays with the host.
 - [ ] Changelog entries: one for CLI v0.8.3, one for plugin v0.8.3 stating that `plan research` can produce an `rnd` and that the `plan rnd` and `plan evidence` entries of v0.8.2 are removed (breaking).
 
@@ -86,7 +86,7 @@ Detailed plan: the `docs` repository's `.archcore/research-and-evidence-docs.pla
 ## Acceptance Criteria
 
 1. Stage 1: `create_document` accepts `research` and `evidence`; `add_relation` accepts the three new values; a document whose frontmatter carried a key outside `title`, `status`, `tags` keeps it after `update_document`.
-2. Stage 2: `/archcore:plan research <topic>` produces a `research` draft, or an `rnd` draft when the topic names a pending decision or candidates; `/archcore:plan rnd` and `/archcore:plan evidence` are not entries; `/archcore:document evidence <material>` produces one `evidence` draft; `research.gather` writes an `evidence` document and its edge in one step.
+2. Stage 2: `/archcore:plan research <topic>` produces a `research` draft, or an `rnd` draft when the topic names a pending decision or candidates; `/archcore:plan rnd` and `/archcore:plan evidence` are not entries; `/archcore:document evidence <material>` produces one `evidence` draft; `research.gather` writes an `evidence` document and its edge in one step. Current surface, after the removal of the `document` command: `/archcore:plan` files the material, and takes `rnd` or `evidence` as a named type.
 3. Stage 3: current vocabulary references state 21 accepted types and seven accepted relations; dated baseline measurements retain their original counts.
 4. Stage 4: every docs page listed above names both types and all seven relations; the changelog states that `plan research` can produce an `rnd` and that `plan rnd` and `plan evidence` are removed.
 5. Stage 5: `market/competitive-landscape` exists as a `research` with at least one `evidence` document and one `supports` edge; an `rnd` records the gaps.
@@ -98,6 +98,6 @@ Detailed plan: the `docs` repository's `.archcore/research-and-evidence-docs.pla
 - `concepts/rnd-research-document-type` — the type that stays.
 - `architecture/engine-runtime-boundary` — stage 1 is engine; stage 2 is runtime.
 - `architecture/plugin-cli-compatibility` — stage 2 gates on the stage 1 release.
-- `architecture/one-product-two-entry-points` — four-command palette; no fifth command.
+- `architecture/one-product-two-entry-points` — research adds no command to the palette.
 - `product/research-process-deferred` — the parking lot stage 5 reads against.
 - Stage 3 category and vocabulary references precede the stage 1 release by the user's 2026-09-07 decision. Remaining stage 3 handoff and stage 4 delivery follow that release.

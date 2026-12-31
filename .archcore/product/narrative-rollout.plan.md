@@ -201,7 +201,7 @@ Site totals after P3: **28 content pages, all titles unique**, 27 URLs in the si
 7. Landing's `messaging-alignment` rule no longer restates canonical strings and links to the global rule instead.
 8. `landing/home-title-category-keyword.adr` is marked superseded.
 9. Landing prerendered bodies, OG images, and `llms.txt` carry the same claims as the rendered pages. Check `dist/`, not the dev server.
-10. Docs state the shipped host matrix and the four-command surface.
+10. Docs state the shipped host matrix and the three-command surface: `init`, `plan`, `review`.
 
 ## Dependencies
 

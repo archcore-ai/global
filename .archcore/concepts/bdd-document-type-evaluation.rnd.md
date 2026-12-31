@@ -89,4 +89,4 @@ Desk research on 2026-09-15, no spike. Read the shared context, the engine's typ
 
 ## Next Action
 
-The `rfc` is drafted at `concepts/scenario-and-journey-types`. Write the English-learning skill's `journey` and `scenario` as drafts in that repository, author the "Archcore + Cucumber" recipe for one repository with `features/*.feature`, and record what either shape lacked; those records decide the RFC through `/archcore:document` at `decision.resolve`.
+The `rfc` is drafted at `concepts/scenario-and-journey-types`. Write the English-learning skill's `journey` and `scenario` as drafts in that repository, author the "Archcore + Cucumber" recipe for one repository with `features/*.feature`, and record what either shape lacked; those records decide the RFC through `/archcore:plan` at `decision.resolve`.

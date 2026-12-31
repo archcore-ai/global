@@ -15,7 +15,7 @@ Context lives in the repository as plain Markdown, versioned in Git and reviewed
 
 ## One setup, every agent
 
-Archcore is tool-agnostic. A single context layer serves every MCP-aware coding agent — Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini CLI, OpenCode, Roo Code, Cline, and others — through open standards (MCP, Agent Skills, Markdown agent definitions). Knowledge is written once, not re-encoded per tool.
+Archcore is tool-agnostic. A single context layer serves every MCP-aware coding agent — Claude Code, Cursor, Codex CLI, GitHub Copilot, Gemini CLI, OpenCode, Roo Code, Cline, and others — through open standards (MCP and Agent Skills). Knowledge is written once, not re-encoded per tool.
 
 ## Documentation as code
 
