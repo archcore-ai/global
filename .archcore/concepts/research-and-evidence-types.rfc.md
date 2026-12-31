@@ -72,6 +72,8 @@ Research is never `implements` and never `extends`. `rnd depends_on research` is
 
 Revised on 2026-09-07 from the first cut, which resolved the `research` path to the `research` type and reached `rnd` by its own name through a type-name catch-all. That cut shipped as plugin v0.8.2 and was rejected the same day: it made the user choose the closing test before the investigation existed, and the catch-all exposed entries the argument hint did not show. Plugin v0.8.3 removes `plan rnd` and `plan evidence` and marks the removal as breaking in its release notes. The `research` path keeps its name, so users of v0.8.1 and earlier see no surface change; what changes is the document the path can produce.
 
+Current surface: the `document` command is removed. `/archcore:plan` files a ready report or one external material, and takes `rnd` or `evidence` as a named type (`concepts/gated-tracks`). The two paragraphs above record the surface decided on 2026-09-07.
+
 ### Known limitations, accepted on 2026-09-07
 
 - Authenticity of an `evidence` document is the word of whoever set `accepted`. The engine does not fetch, hash, or snapshot a source. A second reader is a convention, not a check.
@@ -102,6 +104,6 @@ Revised on 2026-09-07 from the first cut, which resolved the `research` path to 
 
 1. Accept this RFC (vocabulary decision) — done 2026-09-07.
 2. Engine: templates, required sections, relation enum, server instructions, tests — the `cli` repository's plan.
-3. Runtime: the research track produces `research` or `rnd` by the closing test; the gather gate may create `evidence` with an edge; the `research` path of `/archcore:plan` names the instrument; `/archcore:document` accepts `research` and `evidence` — shipped in plugin v0.8.3 (2026-09-07).
+3. Runtime: the research track produces `research` or `rnd` by the closing test; the gather gate may create `evidence` with an edge; the `research` path of `/archcore:plan` names the instrument; `/archcore:document` accepts `research` and `evidence` — shipped in plugin v0.8.3 (2026-09-07). The `document` command was removed later; `/archcore:plan` accepts both.
 4. Shared context: record the revised category decision before the engine release, as requested on 2026-09-07 — done. Complete the remaining handoff after the release: `concepts/core-concepts`, `concepts/document-types-reference`, `concepts/relation-conventions`, `concepts/document-prose-canon`, `concepts/glossary`, and every count of types and relations updated; `concepts/evidence-conventions` added from the conventions above.
 5. Docs site: types page, relations page, plan command pages, precision checks, MCP tools reference, changelog — per `product/research-direction`.

@@ -24,10 +24,10 @@ The **engine owns everything that must reach every MCP-aware agent**; the **runt
 | Guardrails: write guard, code-alignment injection, post-write validation, staleness advisory | Engine |
 | Document templates and the precision canon they are measured against | Engine |
 | Host detection, MCP config, and instruction-file wiring | Engine |
-| Command surface — `init`, `plan`, `document`, `review` | Runtime |
+| Command surface — `init`, `plan`, `review`; `document` at the time of this decision, removed since | Runtime |
 | Gated tracks, gate records, and interview mechanics | Runtime |
 | Type routing and elicitation for a given user request | Runtime |
-| Agent (subagent) definitions | Runtime |
+| Agent (subagent) definitions; the plugin ships none since the removal of `archcore-auditor` | Runtime |
 
 A capability that a CLI-only user must have MUST live in the engine. A capability expressible only as model instructions MUST live in the runtime. Neither side reimplements the other's half.
 

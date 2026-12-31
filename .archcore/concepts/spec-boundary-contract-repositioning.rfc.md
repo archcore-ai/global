@@ -89,7 +89,7 @@ Both changes are current — landed in `concepts/document-types-reference` and `
 - Templates unchanged — the spec template is already boundary-structured (Purpose/Scope/Contract Surface/Normative Behavior/Conformance). That legacy heading pair now reads as `Surface` / `Failure Behavior` under the spec format canon in `concepts/document-types-reference`.
 
 **plugin**
-- The `capture` and `decide` skills this RFC originally targeted are deprecated. The plugin surface collapsed to four commands — `init`, `plan`, `document`, `review` — with gated tracks beneath them (`concepts/gated-tracks`). Both verbs were absorbed into `document`.
+- The `capture` and `decide` skills this RFC originally targeted are deprecated. The plugin surface collapsed to four commands, and later to three — `init`, `plan`, `review` — with gated tracks beneath them (`concepts/gated-tracks`). Both verbs were absorbed into `document`. `plan` took over the entry of `document` when that command was removed.
 - `skills/_shared/tracks/describe.md` — widen the spec routing signal beyond "component contract or interface"; for a depended-on boundary, default to `spec` rather than `doc`.
 - `skills/_shared/tracks/decision.md` — offer `spec` whenever a decision establishes or changes a boundary contract, not only on the explicit "and formalize the contract" phrase.
 - `skills/_shared/spec-contract.md` — current: the file ships, at parity with `adr-contract.md`.

@@ -7,7 +7,7 @@ tags:
 
 ## Summary
 
-**Rejected — superseded by the shipped four-command surface.** This RFC proposed five Layer 1 verbs (`context`, `capture`, `plan`, `decide`, `health`) mapped onto `product/jobs-to-be-done`. The plugin instead collapsed the surface to **four** commands — `init`, `plan`, `document`, `review` — with a non-visible gated track layer beneath them. The shipped surface is normative in `plugin/.archcore/plugin/command-surface-v2.spec`; the reasoning is in `plugin/.archcore/plugin/four-command-palette.adr`. The ecosystem-level ownership split is recorded in `architecture/engine-runtime-boundary`.
+**Rejected — superseded by the shipped four-command surface.** This RFC proposed five Layer 1 verbs (`context`, `capture`, `plan`, `decide`, `health`) mapped onto `product/jobs-to-be-done`. The plugin instead collapsed the surface to **four** commands — `init`, `plan`, `document`, `review` — with a non-visible gated track layer beneath them. The shipped surface is normative in `plugin/.archcore/plugin/command-surface-v2.spec`; the reasoning is in `plugin/.archcore/plugin/four-command-palette.adr`. The `document` command was removed later, so the surface now holds three commands: `init`, `plan`, `review` (`plugin/.archcore/plugin/plan-opens-review-closes.adr`). The ecosystem-level ownership split is recorded in `architecture/engine-runtime-boundary`.
 
 The original proposal is kept below for the record.
 

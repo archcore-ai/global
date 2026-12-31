@@ -29,10 +29,10 @@ Each item names its trigger — the observation in a stored `research` or `rnd` 
 | Adversarial reader | a read-only agent that seeks what contradicts each load-bearing finding | `contradicts` edges stay rare while findings later prove wrong |
 | Second-reader verification | `evidence` stays `draft` until a second pass confirms the extract | fabricated or misquoted sources appear in accepted evidence |
 | `fetch_evidence(url)` engine primitive | host-independent fetch with snapshot, hash, and access date | second-reader verification is not enough, or hosts without web tools block real users |
-| Import of an external report through `/archcore:document` | a path that files a ready report as `research` with `draft` evidence | users paste external reports into `doc` instead of `research` |
+| Import of an external report through `/archcore:plan` | a path that files a ready report as `research` with `draft` evidence | users paste external reports into `doc` instead of `research` |
 | Re-entry verbs (`refresh`, `extend`, `challenge`) | named ways to re-enter a closed `research` | users re-run research from scratch instead of revising |
 | Freshness threshold | a per-document review horizon and a check against it | stale sources are found under accepted decisions |
-| `review research` | structural checks: findings without evidence, unresolved `contradicts`, `research` without Synthesis | the auditor's existing orphan and consistency checks miss research-specific failures |
+| `review research` | structural checks: findings without evidence, unresolved `contradicts`, `research` without Synthesis | the existing checks of a full `/archcore:review` audit miss research-specific failures |
 | Non-intrusion rules | lookup vs. research distinction; `world` needs offered once and declined into `[assumption]` | the research instrument engages on requests that only wanted to build |
 | De-escalation `world` → `machine` | an accepted `rnd` or `research` satisfies a `world` need at Derivation | the conductor re-researches a territory the repository already holds |
 | Spawn, not convert | an `rnd` that outgrows its question spawns a `research`; a `research` that yields a decision spawns an `rnd` | users ask to retype documents and lose relations doing it by hand |

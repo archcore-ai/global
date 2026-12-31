@@ -14,7 +14,7 @@ Do not confuse this with a **document track** (`concepts/document-tracks`), whic
 
 ## The model
 
-- A **command** is what the user sees. The surface is four verbs: `init`, `plan`, `document`, `review`.
+- A **command** is what the user sees. The surface is three verbs: `init`, `plan`, `review`. `plan` opens a document, and `review` closes what is open. Between the two no command is needed: the agent records a document itself with `create_document`, and the situation selects the type.
 - A **track** sits beneath a command and is never shown as a menu. Routing selects it from signals, in a fixed order: an explicitly named track, the state of the document graph, the state of the branch, then the wording of the request.
 - A **gate** is one stage of a track: entry conditions, a bounded set of questions, the document it produces, and exit checks that are either blocking or advisory.
 
@@ -32,14 +32,14 @@ Do not confuse this with a **document track** (`concepts/document-tracks`), whic
 |-------|-------|---------|
 | `sdd` | frame → require → design → decompose | `plan` |
 | `requirements-cascade` | sources mode: mrd → brd → urd · ISO mode: brs → strs → syrs → srs | `plan` |
-| `research` | frame → gather → conclude with scope coverage (`research`) or a recommendation (`rnd`); a standalone `evidence` enters at gather and exits there | `plan` (`research` path), `document` (`research`, `evidence`) |
-| `decision` | classify → adr or rfc → cascade (plus a resolution entry on an existing rfc) | `document`, callable from all |
-| `describe` | read the code → draft spec/doc/guide → clarify gaps | `document` |
+| `research` | frame → gather → conclude with scope coverage (`research`) or a recommendation (`rnd`); a standalone `evidence` enters at gather and exits there | `plan`, callable from `review` |
+| `decision` | classify → adr or rfc → cascade (plus a resolution entry on an existing rfc) | `plan`, callable from `review` |
+| `describe` | read the code → draft spec/doc/guide → clarify gaps | `plan`, callable from `review` |
 | `actualize` | scope the diff → verdict per finding → confirmed fixes | `review` |
 | `closeout` | verify the plan against the branch → merge the canon → transition statuses | `review` |
-| `experience` | detect a repeated pattern → offer a cpat or task-type | `review` |
+| `experience` | capture a repeated pattern → a cpat or task-type, only when the request asks to capture a pattern or names the type | `review` |
 
-The `research` track selects its product by the closing test: a request that names a pending decision or a candidate set closes on a recommendation (`rnd`); any other investigation closes on scope coverage (`research`). The gather gate may promote a material to a reusable `evidence` record. `/archcore:plan` exposes one `research` path and no `rnd` or `evidence` entry; `/archcore:document` files a ready `research` report or one `evidence` material. `research` is vision, `evidence` is knowledge. Plugin v0.8.3 (2026-09-07) ships these routes and removes the `rnd` and `evidence` entries that v0.8.2 had exposed on `plan` the same day; the release notes mark that removal as breaking.
+The `research` track selects its product by the closing test: a request that names a pending decision or a candidate set closes on a recommendation (`rnd`); any other investigation closes on scope coverage (`research`). The gather gate may promote a material to a reusable `evidence` record. `/archcore:plan` files a finished report by the same closing test, and files one external material as `evidence`. A type named in the request gives exactly that type. `research` is vision, `evidence` is knowledge. Plugin v0.8.3 (2026-09-07) shipped the `research` path and removed the `rnd` and `evidence` entries that v0.8.2 had exposed on `plan` the same day; the release notes mark that removal as breaking. The `document` command, which filed a report or a material at that release, is removed.
 
 ## Two senses of track
 
